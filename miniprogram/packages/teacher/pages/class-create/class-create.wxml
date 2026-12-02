@@ -1,0 +1,35 @@
+<navigation-bar title="新建班级" />
+<view class="page-body">
+  <view class="card">
+    <view class="form-row">
+      <text class="form-label">班级名称</text>
+      <input class="field" placeholder="例如：2026年12月班" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view wx:if="{{hasPrevious}}" class="switch-row">
+      <text class="muted">沿用上一期（{{previousName}}）的主题名称</text>
+      <button class="btn-mini btn-mini--plain" loading="{{copying}}" disabled="{{copying}}" bindtap="onCopyPrevious">复制</button>
+    </view>
+  </view>
+  <view wx:for="{{themes}}" wx:key="index" class="card">
+    <view class="section-title">主题 {{index + 1}}</view>
+    <view class="form-row">
+      <text class="form-label">主题</text>
+      <input
+        class="field"
+        placeholder="例如：光影人像"
+        value="{{item.title}}"
+        data-index="{{index}}"
+        bindinput="onThemeTitleInput"
+      />
+    </view>
+    <view class="form-row">
+      <text class="form-label">截止日期</text>
+      <picker mode="date" value="{{item.deadlineDate}}" data-index="{{index}}" bindchange="onThemeDateChange">
+        <view class="field">{{item.deadlineDate || '请选择'}}</view>
+      </picker>
+    </view>
+  </view>
+  <button class="btn-primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onCreate">
+    创建班级并生成二维码
+  </button>
+</view>

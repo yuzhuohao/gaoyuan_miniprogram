@@ -1,0 +1,22 @@
+<navigation-bar title="我的" back="{{false}}" />
+<view class="page-body with-tabbar">
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <block wx:else>
+    <view class="card profile-head">
+      <view class="profile-avatar">{{initial}}</view>
+      <view>
+        <view class="profile-name">{{name || '学员'}}</view>
+        <text class="role-badge">{{roleLabel}}</text>
+      </view>
+    </view>
+    <view class="card">
+      <view class="section-title">授权与隐私</view>
+      <view class="text-block">{{consentText}}</view>
+      <view class="text-block">
+        如需退出展示或删除作品，请联系老师处理。上传的照片仅用于本课程点评与教学宣传。
+      </view>
+    </view>
+    <button class="btn-plain" bindtap="onLogout">退出登录</button>
+  </block>
+</view>
+<role-tabbar tabs="{{tabs}}" current="profile" />

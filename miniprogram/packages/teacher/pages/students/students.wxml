@@ -1,0 +1,8 @@
+<navigation-bar title="学员名单" />
+<view class="page-body">
+  <view wx:for="{{members}}" wx:key="userId" class="card member-row">
+    <text class="section-title">{{item.name}}</text>
+    <text class="muted">加入于 {{item.joinedText}}</text>
+  </view>
+  <view wx:if="{{!members.length}}" class="empty">暂无学员</view>
+</view>

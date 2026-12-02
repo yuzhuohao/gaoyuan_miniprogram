@@ -1,0 +1,15 @@
+<view class="photo-grid">
+  <view
+    wx:for="{{items}}"
+    wx:key="_id"
+    class="photo-grid__item"
+    data-id="{{item._id}}"
+    bindtap="onTap"
+  >
+    <image class="photo-grid__img" src="{{item.url}}" mode="aspectFill" lazy-load />
+    <view class="photo-grid__badges">
+      <text wx:if="{{item.featured}}" class="photo-grid__tag photo-grid__tag--featured">精选</text>
+      <text wx:if="{{item.rating}}" class="photo-grid__tag photo-grid__tag--rating">{{item.rating}}★</text>
+    </view>
+  </view>
+</view>

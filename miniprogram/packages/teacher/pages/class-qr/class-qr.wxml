@@ -1,0 +1,10 @@
+<navigation-bar title="班级二维码" />
+<view class="page-body">
+  <view class="card">
+    <image wx:if="{{url}}" class="qr-img" src="{{url}}" mode="aspectFit" show-menu-by-longpress />
+    <view wx:else class="empty">二维码生成中</view>
+    <view class="muted tip">学员用微信扫码后进入注册页面，完成注册即加入班级</view>
+  </view>
+  <button class="btn-plain" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存二维码</button>
+  <button class="btn-primary" bindtap="onDone">完成</button>
+</view>

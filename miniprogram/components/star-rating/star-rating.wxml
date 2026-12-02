@@ -1,0 +1,11 @@
+<view class="star-rating">
+  <view
+    wx:for="{{stars}}"
+    wx:key="*this"
+    class="star-rating__star {{item <= value ? 'star-rating__star--on' : ''}}"
+    data-score="{{item}}"
+    bindtap="onTap"
+  >
+    ★
+  </view>
+</view>

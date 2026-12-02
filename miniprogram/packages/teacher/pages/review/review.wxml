@@ -1,0 +1,55 @@
+<navigation-bar title="回顾点评" back="{{false}}" />
+<view class="page-body with-tabbar">
+  <view wx:if="{{!term}}" class="empty">还没有班级，请先到“班级”页创建</view>
+  <block wx:else>
+    <filter-bar items="{{themeItems}}" value="{{themeId}}" bind:change="onFilter" />
+    <view wx:if="{{notSubmittedNames}}" class="banner">未提交：{{notSubmittedNames}}</view>
+    <photo-grid works="{{works}}" bind:select="onSelect" />
+    <view wx:if="{{!works.length}}" class="empty empty--sm">暂无提交</view>
+    <view wx:if="{{selectedId}}" class="card selected-panel">
+      <view class="detail-meta">
+        <text class="detail-meta__name">{{selectedWork.userName}}</text>
+        <text class="muted">{{selectedCreatedText}}</text>
+      </view>
+      <view class="row-between">
+        <text wx:if="{{selectedWork.featured}}" class="tag tag--featured">精选</text>
+        <text wx:else class="muted">未标记精选</text>
+        <text wx:if="{{selectedWork.rating}}" class="tag">{{selectedWork.rating}} 星</text>
+      </view>
+      <image class="photo-view" src="{{imageUrl}}" mode="aspectFit" show-menu-by-longpress />
+      <view wx:if="{{selectedWork.description}}" class="detail-desc">{{selectedWork.description}}</view>
+      <star-rating value="{{rating}}" bind:change="onRating" />
+      <textarea
+        class="field textarea"
+        placeholder="写下点评（本班学员可见）"
+        value="{{comment}}"
+        maxlength="500"
+        bindinput="onComment"
+      />
+      <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存点评</button>
+      <view class="mini-actions">
+        <button
+          class="btn-mini btn-mini--warn"
+          loading="{{featuring}}"
+          disabled="{{featuring}}"
+          bindtap="onToggleFeatured"
+        >
+          {{selectedWork.featured ? '取消精选' : '标记精选'}}
+        </button>
+        <button class="btn-mini btn-mini--plain" bindtap="onOpenPhoto">照片详情</button>
+      </view>
+      <view class="review-panel">
+        <view class="section-title">历史点评</view>
+        <view wx:if="{{!reviews.length}}" class="muted">暂无点评</view>
+        <view wx:for="{{reviews}}" wx:key="_id" class="review-item">
+          <view class="review-item__head">
+            <text>{{item.rating}} 星</text>
+            <text class="muted">{{item.createdText}}</text>
+          </view>
+          <text wx:if="{{item.comment}}" class="review-comment">{{item.comment}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+<role-tabbar tabs="{{tabs}}" current="review" />

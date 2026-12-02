@@ -1,0 +1,7 @@
+<navigation-bar title="{{title}}" />
+<view class="page-body">
+  <view class="banner">全班作品与星级公开可见；点开照片可查看原图。</view>
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <photo-grid wx:elif="{{works.length}}" works="{{works}}" bind:select="onSelect" />
+  <view wx:else class="empty">本主题还没有作品</view>
+</view>

@@ -1,0 +1,11 @@
+<scroll-view class="filter-bar" scroll-x>
+  <view
+    wx:for="{{items}}"
+    wx:key="id"
+    class="filter-bar__item {{item.id === value ? 'filter-bar__item--active' : ''}}"
+    data-id="{{item.id}}"
+    bindtap="onTap"
+  >
+    {{item.label}}
+  </view>
+</scroll-view>

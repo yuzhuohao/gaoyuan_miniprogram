@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/entry/entry",
+    "pages/welcome/welcome",
+    "pages/register/register",
+    "pages/material/material",
+    "pages/photo/photo"
+  ],
+  "subpackages": [
+    {
+      "root": "packages/student",
+      "name": "student",
+      "pages": [
+        "pages/home/home",
+        "pages/upload/upload",
+        "pages/works/works",
+        "pages/theme-wall/theme-wall",
+        "pages/profile/profile"
+      ]
+    },
+    {
+      "root": "packages/teacher",
+      "name": "teacher",
+      "pages": [
+        "pages/classes/classes",
+        "pages/class-create/class-create",
+        "pages/class-qr/class-qr",
+        "pages/theme/theme",
+        "pages/review/review",
+        "pages/archive/archive",
+        "pages/students/students"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

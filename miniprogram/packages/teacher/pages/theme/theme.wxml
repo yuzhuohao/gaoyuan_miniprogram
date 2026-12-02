@@ -1,0 +1,40 @@
+<navigation-bar title="作业主题" back="{{false}}" />
+<view class="page-body with-tabbar">
+  <view wx:if="{{!term}}" class="empty">还没有班级，请先到“班级”页创建</view>
+  <block wx:else>
+    <view class="term-head">
+      <text class="section-title">{{term.name}}</text>
+      <text class="muted">{{themes.length}} 个主题</text>
+    </view>
+    <theme-card
+      wx:for="{{themes}}"
+      wx:key="_id"
+      item="{{item}}"
+      show-stats="{{true}}"
+      submitted-count="{{item.submittedCount}}"
+      member-count="{{item.memberCount}}"
+      not-submitted-names="{{item.notSubmittedNames}}"
+      show-actions="{{true}}"
+      bind:select="onView"
+      bind:edit="onEdit"
+    />
+    <view wx:if="{{!themes.length && !editing}}" class="empty">暂无主题，请新建</view>
+    <view wx:if="{{editing}}" class="card">
+      <view class="section-title">{{editId ? '编辑主题' : '新建主题'}}</view>
+      <view class="form-row">
+        <text class="form-label">主题</text>
+        <input class="field" placeholder="例如：光影人像" value="{{title}}" bindinput="onTitleInput" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">截止日期</text>
+        <picker mode="date" value="{{deadlineDate}}" bindchange="onDateChange">
+          <view class="field">{{deadlineDate || '请选择'}}</view>
+        </picker>
+      </view>
+      <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存主题</button>
+      <button class="btn-plain" bindtap="onCancel">取消</button>
+    </view>
+    <button wx:else class="btn-primary" bindtap="onNew">新建主题</button>
+  </block>
+</view>
+<role-tabbar tabs="{{tabs}}" current="theme" />

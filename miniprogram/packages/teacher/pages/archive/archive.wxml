@@ -1,0 +1,11 @@
+<navigation-bar title="历史班级" />
+<view class="page-body">
+  <view wx:for="{{rows}}" wx:key="_id" class="card term-row" data-id="{{item._id}}" bindtap="onSwitch">
+    <view class="term-row__head">
+      <text class="section-title">{{item.name}}</text>
+      <text wx:if="{{item.isCurrent}}" class="tag tag--current">当前</text>
+    </view>
+    <view class="muted">创建于 {{item.createdText}} · {{item.memberCount}} 人</view>
+  </view>
+  <view wx:if="{{!rows.length}}" class="empty">暂无班级</view>
+</view>

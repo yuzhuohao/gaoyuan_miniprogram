@@ -1,0 +1,37 @@
+<navigation-bar title="提交作业" />
+<view class="page-body">
+  <view wx:if="{{theme}}" class="card">
+    <view class="row-between">
+      <text class="section-title">{{theme.title}}</text>
+      <text class="tag {{expired ? 'tag--expired' : 'tag--current'}}">{{expired ? '已截止' : '进行中'}}</text>
+    </view>
+    <view class="muted">截止：{{deadlineText}}</view>
+  </view>
+  <view class="card">
+    <view class="section-title">选择照片</view>
+    <view class="muted">每个主题最多上传 9 张，可一次选择多张。</view>
+    <view class="photo-picker">
+      <view wx:for="{{files}}" wx:key="*this" class="photo-picker__item">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="photo-picker__remove" data-index="{{index}}" bindtap="onRemove">×</view>
+      </view>
+      <view wx:if="{{files.length < 9}}" class="photo-picker__add" bindtap="onChoose">+</view>
+    </view>
+    <textarea
+      class="field textarea"
+      placeholder="创作说明（可选），例如拍摄思路、参数或想请老师重点点评的地方"
+      maxlength="500"
+      value="{{description}}"
+      bindinput="onDescriptionInput"
+    />
+    <view class="muted">提交即表示同意作品仅用于本课程点评与教学宣传。</view>
+  </view>
+  <button
+    class="btn-primary"
+    loading="{{submitting}}"
+    disabled="{{submitting || !files.length || expired}}"
+    bindtap="onSubmit"
+  >
+    提交 {{files.length}} 张照片
+  </button>
+</view>

@@ -1,0 +1,15 @@
+<navigation-bar title="班级" back="{{false}}" />
+<view class="page-body with-tabbar">
+  <view wx:if="{{term}}" class="card">
+    <view class="section-title">{{term.name}}</view>
+    <view class="muted">学员 {{term.memberCount}} 人</view>
+    <view class="action-row">
+      <button size="mini" bindtap="onQr">班级二维码</button>
+      <button size="mini" bindtap="onStudents">学员名单</button>
+    </view>
+  </view>
+  <view wx:else class="empty">还没有班级</view>
+  <button class="btn-primary" bindtap="onCreate">新建班级</button>
+  <button class="btn-plain" bindtap="onArchive">历史班级</button>
+</view>
+<role-tabbar tabs="{{tabs}}" current="classes" />

@@ -1,0 +1,16 @@
+<view class="card theme-card">
+  <view class="theme-card__head" bindtap="onSelect">
+    <text class="section-title">{{item.title}}</text>
+    <text wx:if="{{item.expired}}" class="tag tag--expired">已截止</text>
+    <text wx:else class="tag tag--current">进行中</text>
+  </view>
+  <view class="muted">截止：{{item.deadlineText}}</view>
+  <view wx:if="{{showStats}}" class="muted theme-card__stats">
+    已交 {{submittedCount}} / {{memberCount}} 人
+    <text wx:if="{{notSubmittedNames}}"> · 未交：{{notSubmittedNames}}</text>
+  </view>
+  <view wx:if="{{showActions}}" class="action-row">
+    <button class="btn-mini" data-id="{{item._id}}" bindtap="onSelect">查看提交</button>
+    <button class="btn-mini" data-id="{{item._id}}" bindtap="onEdit">编辑主题</button>
+  </view>
+</view>

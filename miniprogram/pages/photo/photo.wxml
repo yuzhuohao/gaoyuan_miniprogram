@@ -1,0 +1,43 @@
+<navigation-bar title="作品详情" />
+<view class="page-body">
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <block wx:else>
+    <image class="photo-view" src="{{url}}" mode="aspectFit" show-menu-by-longpress />
+    <view class="card">
+      <view class="detail-meta">
+        <text class="detail-meta__name">{{work.userName}}</text>
+        <text class="muted">{{createdText}}</text>
+      </view>
+      <view class="row-between">
+        <text wx:if="{{featured}}" class="tag tag--featured">精选</text>
+        <text wx:else class="muted">普通作品</text>
+      </view>
+      <view wx:if="{{work.description}}" class="detail-desc">{{work.description}}</view>
+    </view>
+    <view class="mini-actions">
+      <button class="btn-mini" loading="{{saving}}" disabled="{{saving}}" bindtap="onSaveOriginal">保存原图</button>
+      <button
+        wx:if="{{canFeature}}"
+        class="btn-mini btn-mini--warn"
+        loading="{{featuring}}"
+        disabled="{{featuring}}"
+        bindtap="onToggleFeatured"
+      >
+        {{featured ? '取消精选' : '标记精选'}}
+      </button>
+    </view>
+    <view wx:if="{{showComments}}" class="card review-panel">
+      <view class="section-title">点评记录</view>
+      <view wx:if="{{!reviews.length}}" class="muted">暂无点评</view>
+      <view wx:for="{{reviews}}" wx:key="_id" class="review-item">
+        <view class="review-item__head">
+          <text>{{item.rating}} 星</text>
+          <text class="muted">{{item.createdText}}</text>
+        </view>
+        <text wx:if="{{item.comment}}" class="review-comment">{{item.comment}}</text>
+      </view>
+    </view>
+    <view wx:else class="banner">评语仅本人和老师可见；你可以查看该作品的全班星级。</view>
+    <view class="muted tip">保存原图后，请在微信中手动发布朋友圈。</view>
+  </block>
+</view>

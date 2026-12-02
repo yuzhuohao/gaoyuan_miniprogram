@@ -1,0 +1,25 @@
+.role-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #ffffff;
+  border-top: 1rpx solid #e5e5e5;
+
+  &__item {
+    flex: 1;
+    height: 100rpx;
+    line-height: 100rpx;
+    text-align: center;
+    font-size: 28rpx;
+    color: #666666;
+
+    &--active {
+      color: #07c160;
+      font-weight: 600;
+    }
+  }
+}

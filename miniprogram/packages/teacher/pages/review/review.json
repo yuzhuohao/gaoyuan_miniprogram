@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "role-tabbar": "/components/role-tabbar/role-tabbar",
+    "photo-grid": "/components/photo-grid/photo-grid",
+    "star-rating": "/components/star-rating/star-rating",
+    "filter-bar": "/components/filter-bar/filter-bar"
+  }
+}

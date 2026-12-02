@@ -1,0 +1,37 @@
+<navigation-bar title="我的作业" back="{{false}}" />
+<view class="page-body with-tabbar">
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{!term}}" class="empty">还没有加入班级</view>
+  <block wx:else>
+    <view wx:for="{{groups}}" wx:key="themeId" class="theme-group">
+      <view class="section-head">
+        <text class="section-title">{{item.title}}</text>
+        <text class="muted">{{item.deadlineText}}</text>
+      </view>
+      <view wx:if="{{!item.works.length}}" class="empty empty--sm">本主题还没有提交</view>
+      <view
+        wx:for="{{item.works}}"
+        wx:for-item="work"
+        wx:key="_id"
+        class="card work-card"
+        data-id="{{work._id}}"
+        bindtap="onOpen"
+      >
+        <image class="work-card__thumb" src="{{work.thumbUrl}}" mode="aspectFill" lazy-load />
+        <view class="work-card__body">
+          <view class="work-card__head">
+            <text class="muted">{{work.createdText}}</text>
+            <star-rating value="{{work.rating}}" readonly />
+          </view>
+          <view wx:if="{{work.comment}}" class="work-card__comment">{{work.comment}}</view>
+          <view wx:else class="muted">老师还未点评</view>
+          <view class="muted">{{work.description || '无创作说明'}}</view>
+          <view class="mini-actions">
+            <button class="btn-mini btn-mini--plain" data-id="{{work._id}}" catchtap="onDelete">删除作品</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+<role-tabbar tabs="{{tabs}}" current="works" />

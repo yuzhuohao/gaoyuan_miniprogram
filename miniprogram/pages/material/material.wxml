@@ -1,0 +1,69 @@
+<navigation-bar title="素材" back="{{false}}" />
+<view class="page-body with-tabbar">
+  <filter-bar wx:if="{{termItems.length > 1}}" items="{{termItems}}" value="{{termId}}" bind:change="onTermChange" />
+  <filter-bar items="{{themeItems}}" value="{{themeId}}" bind:change="onThemeChange" />
+  <filter-bar items="{{ratingItems}}" value="{{rating}}" bind:change="onRatingChange" />
+  <view class="card">
+    <view class="switch-row">
+      <text>只看精选</text>
+      <switch checked="{{featuredOnly}}" bindchange="onFeaturedChange" />
+    </view>
+    <view class="filter-row">
+      <text class="filter-label">学员</text>
+      <input class="field" placeholder="输入姓名筛选" value="{{keyword}}" bindinput="onKeywordInput" />
+    </view>
+  </view>
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{!termId}}" class="empty">还没有班级</view>
+  <view wx:elif="{{!works.length}}" class="empty">没有符合条件的素材</view>
+  <photo-grid wx:else works="{{works}}" bind:select="onSelect" />
+  <view wx:if="{{selected}}" class="card selected-panel">
+    <view class="detail-meta">
+      <text class="detail-meta__name">{{selected.userName}}</text>
+      <text class="muted">{{selectedCreatedText}}</text>
+    </view>
+    <view class="row-between">
+      <text class="muted">{{selectedThemeTitle}}</text>
+      <view>
+        <text wx:if="{{selected.featured}}" class="tag tag--featured">精选</text>
+        <text wx:if="{{selected.rating}}" class="tag">{{selected.rating}} 星</text>
+      </view>
+    </view>
+    <image
+      wx:if="{{imageUrl}}"
+      class="photo-view"
+      src="{{imageUrl}}"
+      mode="aspectFit"
+      show-menu-by-longpress
+    />
+    <view wx:else class="empty empty--sm">原图加载中...</view>
+    <view wx:if="{{selected.description}}" class="detail-desc">{{selected.description}}</view>
+    <view class="mini-actions">
+      <button class="btn-mini" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存原图</button>
+      <button
+        class="btn-mini btn-mini--warn"
+        loading="{{featuring}}"
+        disabled="{{featuring}}"
+        bindtap="onToggleFeatured"
+      >
+        {{selected.featured ? '取消精选' : '标记精选'}}
+      </button>
+      <button class="btn-mini btn-mini--plain" bindtap="onOpenPhoto">照片详情</button>
+    </view>
+    <view class="review-panel">
+      <view class="section-title">点评记录</view>
+      <view wx:if="{{!reviews.length}}" class="muted">暂无点评</view>
+      <view wx:for="{{reviews}}" wx:key="_id" class="review-item">
+        <view class="review-item__head">
+          <text>{{item.rating}} 星</text>
+          <text class="muted">{{item.createdText}}</text>
+        </view>
+        <text wx:if="{{item.comment}}" class="review-comment">{{item.comment}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{role === 'assistant'}}" class="banner">
+    助理账号仅可查看、筛选、下载与标记精选，不能评分点评。保存原图后，请在微信中手动发布朋友圈。
+  </view>
+</view>
+<role-tabbar wx:if="{{role}}" tabs="{{tabs}}" current="material" />

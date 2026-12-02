@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(PYTHONIOENCODING=utf-8 python -c ' *)",
+      "Bash(cd \"C:/Users/PC/WeChatProjects/miniprogram-1\" && rm -f .req_extract.txt && echo \"temp removed\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\PC\\WeChatProjects\\miniprogram-1"
+    ]
+  }
+}
